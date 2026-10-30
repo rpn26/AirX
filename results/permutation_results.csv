@@ -1,0 +1,25 @@
+outcome,lag_days,borough,monitor,units,n_days,n_flagged,mean_flagged,mean_unflagged,difference,p_value_plain,p_value_within_month,informative
+Asthma,0,Manhattan,Midtown-DOT,visits/day,60,1,22.0,28.5424,-6.5424,0.9031,0.9046,False
+Asthma,0,Bronx,Cross Bronx Expy,visits/day,48,3,37.3333,48.2,-10.8667,0.9388,0.9275,True
+Asthma,0,Brooklyn,BQE,visits/day,52,1,59.0,48.4314,10.5686,0.1655,0.4403,False
+Asthma,0,Queens,Van Wyck,visits/day,57,2,23.5,27.6909,-4.1909,0.7738,0.699,False
+Asthma,0,Staten Island,SI Expwy,visits/day,60,4,14.25,15.3214,-1.0714,0.6859,0.6477,True
+Asthma,0,Pooled,all 5,% of borough mean,277,11,88.98,100.4557,-11.4757,0.9093,0.8633,True
+Respiratory,0,Manhattan,Midtown-DOT,visits/day,60,1,144.0,179.9492,-35.9492,0.9163,1.0,False
+Respiratory,0,Bronx,Cross Bronx Expy,visits/day,48,3,246.0,291.1778,-45.1778,0.9431,0.9552,True
+Respiratory,0,Brooklyn,BQE,visits/day,52,1,359.0,301.2353,57.7647,0.1497,0.3958,False
+Respiratory,0,Queens,Van Wyck,visits/day,57,2,203.5,228.7273,-25.2273,0.7452,0.4586,False
+Respiratory,0,Staten Island,SI Expwy,visits/day,60,4,65.0,61.4821,3.5179,0.2776,0.1337,True
+Respiratory,0,Pooled,all 5,% of borough mean,277,11,95.8978,100.1696,-4.2718,0.7789,0.595,True
+Asthma,1,Manhattan,Midtown-DOT,visits/day,47,1,27.0,27.7609,-0.7609,0.4646,0.5792,False
+Asthma,1,Bronx,Cross Bronx Expy,visits/day,37,2,30.5,46.7429,-16.2429,0.9794,0.9216,False
+Asthma,1,Brooklyn,BQE,visits/day,40,0,,47.775,,,,False
+Asthma,1,Queens,Van Wyck,visits/day,44,2,15.5,28.1905,-12.6905,0.9931,0.9838,False
+Asthma,1,Staten Island,SI Expwy,visits/day,47,3,16.0,15.2273,0.7727,0.4192,0.3287,True
+Asthma,1,Pooled,all 5,% of borough mean,215,8,82.0981,100.6919,-18.5938,0.9698,0.904,True
+Respiratory,1,Manhattan,Midtown-DOT,visits/day,47,1,157.0,173.5652,-16.5652,0.6628,0.7565,False
+Respiratory,1,Bronx,Cross Bronx Expy,visits/day,37,2,230.5,285.0857,-54.5857,0.944,0.5271,False
+Respiratory,1,Brooklyn,BQE,visits/day,40,0,,293.675,,,,False
+Respiratory,1,Queens,Van Wyck,visits/day,44,2,176.0,224.0476,-48.0476,0.9388,0.8831,False
+Respiratory,1,Staten Island,SI Expwy,visits/day,47,3,58.3333,60.9318,-2.5985,0.6564,0.3312,True
+Respiratory,1,Pooled,all 5,% of borough mean,215,8,87.5854,100.4798,-12.8944,0.9767,0.7388,True

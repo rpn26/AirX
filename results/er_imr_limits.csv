@@ -1,0 +1,11 @@
+outcome,borough,n_days,center_line,mr_bar,sigma,ucl,lcl,mr_ucl
+Asthma,Bronx,60,45.833,9.068,8.039,69.95,21.717,29.624
+Asthma,Brooklyn,60,47.067,8.898,7.889,70.732,23.401,29.071
+Asthma,Manhattan,60,28.433,6.136,5.439,44.751,12.115,20.045
+Asthma,Queens,60,27.4,6.729,5.965,45.296,9.504,21.983
+Asthma,Staten Island,60,15.25,4.254,3.771,26.564,3.936,13.899
+Respiratory,Bronx,60,278.033,25.949,23.005,347.047,209.02,84.776
+Respiratory,Brooklyn,60,294.917,32.169,28.519,380.474,209.36,105.098
+Respiratory,Manhattan,60,179.35,21.949,19.458,237.725,120.975,71.708
+Respiratory,Queens,60,225.917,23.542,20.871,288.529,163.304,76.913
+Respiratory,Staten Island,60,61.717,9.576,8.49,87.185,36.248,31.286

@@ -1,0 +1,41 @@
+outcome,borough,date,own_monitor_above_ucl,visits,above_ucl,run_above,mr_above_ucl,er_signal
+Asthma,Bronx,2026-08-11,True,35.0,False,False,False,False
+Asthma,Bronx,2026-08-13,True,29.0,False,False,False,False
+Asthma,Bronx,2026-09-01,False,51.0,False,False,False,False
+Asthma,Bronx,2026-10-02,True,48.0,False,True,False,True
+Asthma,Brooklyn,2026-08-11,False,41.0,False,False,False,False
+Asthma,Brooklyn,2026-08-13,False,41.0,False,False,False,False
+Asthma,Brooklyn,2026-09-01,False,50.0,False,False,False,False
+Asthma,Brooklyn,2026-10-02,True,59.0,False,False,False,False
+Asthma,Manhattan,2026-08-11,False,29.0,False,False,False,False
+Asthma,Manhattan,2026-08-13,False,33.0,False,False,False,False
+Asthma,Manhattan,2026-09-01,True,22.0,False,False,False,False
+Asthma,Manhattan,2026-10-02,False,24.0,False,False,False,False
+Asthma,Queens,2026-08-11,False,31.0,False,False,False,False
+Asthma,Queens,2026-08-13,True,27.0,False,False,False,False
+Asthma,Queens,2026-09-01,True,20.0,False,False,False,False
+Asthma,Queens,2026-10-02,False,26.0,False,False,False,False
+Asthma,Staten Island,2026-08-11,True,11.0,False,False,False,False
+Asthma,Staten Island,2026-08-13,True,19.0,False,False,False,False
+Asthma,Staten Island,2026-09-01,True,21.0,False,False,False,False
+Asthma,Staten Island,2026-10-02,True,6.0,False,False,False,False
+Respiratory,Bronx,2026-08-11,True,230.0,False,False,False,False
+Respiratory,Bronx,2026-08-13,True,205.0,False,False,False,False
+Respiratory,Bronx,2026-09-01,False,229.0,False,False,False,False
+Respiratory,Bronx,2026-10-02,True,303.0,False,True,False,True
+Respiratory,Brooklyn,2026-08-11,False,231.0,False,False,False,False
+Respiratory,Brooklyn,2026-08-13,False,233.0,False,False,False,False
+Respiratory,Brooklyn,2026-09-01,False,235.0,False,False,False,False
+Respiratory,Brooklyn,2026-10-02,True,359.0,False,True,False,True
+Respiratory,Manhattan,2026-08-11,False,164.0,False,False,False,False
+Respiratory,Manhattan,2026-08-13,False,150.0,False,False,False,False
+Respiratory,Manhattan,2026-09-01,True,144.0,False,False,False,False
+Respiratory,Manhattan,2026-10-02,False,222.0,False,True,False,True
+Respiratory,Queens,2026-08-11,False,188.0,False,False,False,False
+Respiratory,Queens,2026-08-13,True,185.0,False,False,False,False
+Respiratory,Queens,2026-09-01,True,222.0,False,False,False,False
+Respiratory,Queens,2026-10-02,False,231.0,False,True,False,True
+Respiratory,Staten Island,2026-08-11,True,57.0,False,False,False,False
+Respiratory,Staten Island,2026-08-13,True,61.0,False,False,False,False
+Respiratory,Staten Island,2026-09-01,True,58.0,False,False,False,False
+Respiratory,Staten Island,2026-10-02,True,84.0,False,True,False,True
