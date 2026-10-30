@@ -41,6 +41,11 @@ RUN_LENGTH = 8
 EPA_24HR = 35.0
 EPA_ANNUAL = 9.0
 
+# Weekends + a holiday leave up to 4 days between points; longer is a monitor outage
+MAX_GAP_DAYS = 4
+
+INK, MUTED, FLAG, RUN_C = "#333333", "#888888", "#C0392B", "#E08E0B"
+
 
 def daily_rush_hour():
     raw = pd.concat([pd.read_csv(ROOT / f) for f in PM_FILES], ignore_index=True)
@@ -107,26 +112,44 @@ def analyze(daily):
     return pd.concat(rows, ignore_index=True), pd.DataFrame(limit_rows)
 
 
-def plot(charts, limits, path):
-    fig, axes = plt.subplots(len(ORDER), 2, figsize=(15, 3.1 * len(ORDER)),
-                             gridspec_kw={"width_ratios": [3, 2]}, sharex=True)
-    ink, muted, flag, run_c = "#333333", "#888888", "#C0392B", "#E08E0B"
-    for (ax_i, ax_mr), name in zip(axes, ORDER):
+def with_gap_breaks(d, col):
+    """Insert NaN rows at outages so the line is not drawn across them."""
+    d = d[["date", col]]
+    gap = d["date"].diff() > pd.Timedelta(days=MAX_GAP_DAYS)
+    breaks = pd.DataFrame({"date": d.loc[gap, "date"] - pd.Timedelta(days=1), col: np.nan})
+    return pd.concat([d, breaks]).sort_values("date")
+
+
+def finish(fig, axes, title, path):
+    for ax in axes:
+        ax.grid(axis="y", color="#E5E5E5", lw=0.8)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    fig.suptitle(title, fontsize=12)
+    fig.tight_layout(rect=[0, 0, 0.95, 0.98])
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def plot_individuals(charts, limits, path):
+    fig, axes = plt.subplots(len(ORDER), 1, figsize=(12, 2.9 * len(ORDER)), sharex=True)
+    for ax_i, name in zip(axes, ORDER):
         d = charts[charts["monitor"] == name]
         lim = limits.set_index("monitor").loc[name]
 
-        ax_i.plot(d["date"], d["pm25"], color=ink, lw=1.2, marker="o", ms=3.5, zorder=3)
+        line = with_gap_breaks(d, "pm25")
+        ax_i.plot(line["date"], line["pm25"], color=INK, lw=1.2, marker="o", ms=3.5, zorder=3)
         ax_i.axhline(lim["center_line"], color="#2E6DB4", lw=1.2)
         for y in (lim["ucl"], lim["lcl"]):
-            ax_i.axhline(y, color=flag, lw=1.2)
-        ax_i.axhline(EPA_24HR, color=muted, lw=1, ls="--")
-        ax_i.axhline(EPA_ANNUAL, color=muted, lw=1, ls="--")
+            ax_i.axhline(y, color=FLAG, lw=1.2)
+        ax_i.axhline(EPA_24HR, color=MUTED, lw=1, ls="--")
+        ax_i.axhline(EPA_ANNUAL, color=MUTED, lw=1, ls="--")
 
         run = d[d["in_run_8"]]
         ax_i.scatter(run["date"], run["pm25"], s=70, facecolors="none",
-                     edgecolors=run_c, lw=1.6, zorder=4, label="run of 8+ same side")
+                     edgecolors=RUN_C, lw=1.6, zorder=4, label="run of 8+ same side")
         out = d[d["above_ucl"] | d["below_lcl"]]
-        ax_i.scatter(out["date"], out["pm25"], s=60, marker="D", color=flag,
+        ax_i.scatter(out["date"], out["pm25"], s=60, marker="D", color=FLAG,
                      zorder=5, label="beyond control limit")
 
         x_end = d["date"].max() + pd.Timedelta(days=1)
@@ -134,35 +157,39 @@ def plot(charts, limits, path):
                        (lim["center_line"], f"CL {lim['center_line']:.1f}"),
                        (lim["lcl"], f"LCL {lim['lcl']:.1f}"),
                        (EPA_24HR, "EPA 24-hr 35"), (EPA_ANNUAL, "EPA annual 9")]:
-            ax_i.text(x_end, y, txt, fontsize=8, va="center", color=ink)
+            ax_i.text(x_end, y, txt, fontsize=8, va="center", color=INK)
         ax_i.set_ylim(min(0, lim["lcl"]) - 1, max(EPA_24HR, d["pm25"].max()) + 3)
         ax_i.set_ylabel("PM2.5 (µg/m³)")
         ax_i.set_title(f"{name}: individuals (n={int(lim['n_days'])} days)",
                        loc="left", fontsize=10)
 
-        ax_mr.plot(d["date"], d["moving_range"], color=ink, lw=1.2, marker="o", ms=3.5)
+    axes[0].legend(loc="upper left", fontsize=8, frameon=False)
+    finish(fig, axes, "Weekday rush-hour PM2.5 individuals charts, Aug 1 – Oct 27, 2026 "
+           "(limits from full period; dashed = EPA reference lines)", path)
+
+
+def plot_moving_range(charts, limits, path):
+    fig, axes = plt.subplots(len(ORDER), 1, figsize=(12, 2.6 * len(ORDER)), sharex=True)
+    for ax_mr, name in zip(axes, ORDER):
+        d = charts[charts["monitor"] == name]
+        lim = limits.set_index("monitor").loc[name]
+
+        line = with_gap_breaks(d, "moving_range")
+        ax_mr.plot(line["date"], line["moving_range"], color=INK, lw=1.2, marker="o", ms=3.5)
         ax_mr.axhline(lim["mr_bar"], color="#2E6DB4", lw=1.2)
-        ax_mr.axhline(lim["mr_ucl"], color=flag, lw=1.2)
+        ax_mr.axhline(lim["mr_ucl"], color=FLAG, lw=1.2)
         mr_out = d[d["mr_above_ucl"]]
         ax_mr.scatter(mr_out["date"], mr_out["moving_range"], s=60, marker="D",
-                      color=flag, zorder=5)
+                      color=FLAG, zorder=5, label="beyond control limit")
+        x_end = d["date"].max() + pd.Timedelta(days=1)
         ax_mr.text(x_end, lim["mr_ucl"], f"UCL {lim['mr_ucl']:.1f}", fontsize=8, va="center")
         ax_mr.text(x_end, lim["mr_bar"], f"MR̄ {lim['mr_bar']:.1f}", fontsize=8, va="center")
         ax_mr.set_ylabel("Moving range")
         ax_mr.set_title(f"{name}: moving range", loc="left", fontsize=10)
 
-        for ax in (ax_i, ax_mr):
-            ax.grid(axis="y", color="#E5E5E5", lw=0.8)
-            ax.spines[["top", "right"]].set_visible(False)
-
-    axes[0, 0].legend(loc="upper left", fontsize=8, frameon=False)
-    for ax in axes[-1]:
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-    fig.suptitle("Weekday rush-hour PM2.5 I-MR charts, Aug 1 – Oct 27, 2026 "
-                 "(limits from full period; dashed = EPA reference lines)", fontsize=12)
-    fig.tight_layout(rect=[0, 0, 0.97, 0.98])
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
+    axes[0].legend(loc="upper left", fontsize=8, frameon=False)
+    finish(fig, axes, "Weekday rush-hour PM2.5 moving-range charts, Aug 1 – Oct 27, 2026 "
+           "(limits from full period)", path)
 
 
 def main():
@@ -174,7 +201,8 @@ def main():
     limits.round(3).to_csv(RESULTS / "spc_limits.csv", index=False)
     flagged = charts[charts[["above_ucl", "below_lcl", "mr_above_ucl", "in_run_8"]].any(axis=1)]
     flagged.drop(columns=["side"]).to_csv(RESULTS / "spc_flags.csv", index=False)
-    plot(charts, limits, RESULTS / "spc_imr_charts.png")
+    plot_individuals(charts, limits, RESULTS / "spc_i_charts.png")
+    plot_moving_range(charts, limits, RESULTS / "spc_mr_charts.png")
 
     print(f"Dropped {len(dropped)} monitor-days with < {MIN_READINGS} readings")
     print(limits.round(2).to_string(index=False))
