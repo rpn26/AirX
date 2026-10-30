@@ -1,0 +1,6 @@
+borough,weekdays,holidays,low_coverage,usable_days,site,rush_hours_present,rush_hours_expected
+Manhattan,62,2,0,60,Midtown-DOT,496,496
+Bronx,62,2,12,48,Cross Bronx Expy,404,496
+Brooklyn,62,2,8,52,BQE,435,496
+Queens,62,2,3,57,Van Wyck,476,496
+Staten Island,62,2,0,60,SI Expwy,496,496
