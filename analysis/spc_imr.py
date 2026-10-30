@@ -44,7 +44,14 @@ EPA_ANNUAL = 9.0
 # Weekends + a holiday leave up to 4 days between points; longer is a monitor outage
 MAX_GAP_DAYS = 4
 
-INK, MUTED, FLAG, RUN_C = "#333333", "#888888", "#C0392B", "#E08E0B"
+INK, MUTED, FLAG = "#333333", "#888888", "#C0392B"
+
+# Sized so the figures stay readable when pasted at page width in a Word doc
+FIG_W = 10
+LABEL_FS, TITLE_FS, SUPTITLE_FS = 12, 14, 15
+LW, MS = 2.0, 5.5
+plt.rcParams.update({"font.size": 13, "axes.labelsize": 13,
+                     "xtick.labelsize": 12, "ytick.labelsize": 12})
 
 
 def daily_rush_hour():
@@ -120,76 +127,87 @@ def with_gap_breaks(d, col):
     return pd.concat([d, breaks]).sort_values("date")
 
 
-def finish(fig, axes, title, path):
+def label_lines(ax, items):
+    """Write limit labels at the right edge, nudged apart so close lines don't collide."""
+    lo, hi = ax.get_ylim()
+    gap = 0.085 * (hi - lo)
+    items = sorted(items)
+    ys = [items[0][0]]
+    for y, _ in items[1:]:
+        ys.append(max(y, ys[-1] + gap))
+    for y, (_, txt) in zip(ys, items):
+        ax.text(1.01, y, txt, transform=ax.get_yaxis_transform(),
+                fontsize=LABEL_FS, va="center", color=INK)
+
+
+def finish(fig, axes, title, path, handles):
     for ax in axes:
         ax.grid(axis="y", color="#E5E5E5", lw=0.8)
         ax.spines[["top", "right"]].set_visible(False)
     axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-    fig.suptitle(title, fontsize=12)
-    fig.tight_layout(rect=[0, 0, 0.95, 0.98])
+    fig.suptitle(title, fontsize=SUPTITLE_FS)
+    height = fig.get_figheight()  # title + legend need a fixed ~1 in, not a fraction
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - 0.70 / height),
+               ncol=len(handles), fontsize=LABEL_FS, frameon=False)
+    fig.tight_layout(rect=[0, 0, 0.87, 1])
+    fig.subplots_adjust(top=1 - 1.5 / height)
     fig.savefig(path, dpi=150)
     plt.close(fig)
 
 
 def plot_individuals(charts, limits, path):
-    fig, axes = plt.subplots(len(ORDER), 1, figsize=(12, 2.9 * len(ORDER)), sharex=True)
+    fig, axes = plt.subplots(len(ORDER), 1, figsize=(FIG_W, 3.2 * len(ORDER)), sharex=True)
     for ax_i, name in zip(axes, ORDER):
         d = charts[charts["monitor"] == name]
         lim = limits.set_index("monitor").loc[name]
 
         line = with_gap_breaks(d, "pm25")
-        ax_i.plot(line["date"], line["pm25"], color=INK, lw=1.2, marker="o", ms=3.5, zorder=3)
-        ax_i.axhline(lim["center_line"], color="#2E6DB4", lw=1.2)
+        ax_i.plot(line["date"], line["pm25"], color=INK, lw=LW, marker="o", ms=MS, zorder=3)
+        ax_i.axhline(lim["center_line"], color="#2E6DB4", lw=LW)
         for y in (lim["ucl"], lim["lcl"]):
-            ax_i.axhline(y, color=FLAG, lw=1.2)
-        ax_i.axhline(EPA_24HR, color=MUTED, lw=1, ls="--")
-        ax_i.axhline(EPA_ANNUAL, color=MUTED, lw=1, ls="--")
+            ax_i.axhline(y, color=FLAG, lw=LW)
+        ax_i.axhline(EPA_24HR, color=MUTED, lw=1.6, ls="--")
+        ax_i.axhline(EPA_ANNUAL, color=MUTED, lw=1.6, ls="--")
 
-        run = d[d["in_run_8"]]
-        ax_i.scatter(run["date"], run["pm25"], s=70, facecolors="none",
-                     edgecolors=RUN_C, lw=1.6, zorder=4, label="run of 8+ same side")
         out = d[d["above_ucl"] | d["below_lcl"]]
-        ax_i.scatter(out["date"], out["pm25"], s=60, marker="D", color=FLAG,
+        ax_i.scatter(out["date"], out["pm25"], s=110, marker="D", color=FLAG,
                      zorder=5, label="beyond control limit")
 
-        x_end = d["date"].max() + pd.Timedelta(days=1)
-        for y, txt in [(lim["ucl"], f"UCL {lim['ucl']:.1f}"),
-                       (lim["center_line"], f"CL {lim['center_line']:.1f}"),
-                       (lim["lcl"], f"LCL {lim['lcl']:.1f}"),
-                       (EPA_24HR, "EPA 24-hr 35"), (EPA_ANNUAL, "EPA annual 9")]:
-            ax_i.text(x_end, y, txt, fontsize=8, va="center", color=INK)
         ax_i.set_ylim(min(0, lim["lcl"]) - 1, max(EPA_24HR, d["pm25"].max()) + 3)
+        label_lines(ax_i, [(lim["ucl"], f"UCL {lim['ucl']:.1f}"),
+                          (lim["center_line"], f"CL {lim['center_line']:.1f}"),
+                          (lim["lcl"], f"LCL {lim['lcl']:.1f}"),
+                          (EPA_24HR, "EPA 24-hr 35"), (EPA_ANNUAL, "EPA annual 9")])
         ax_i.set_ylabel("PM2.5 (µg/m³)")
         ax_i.set_title(f"{name}: individuals (n={int(lim['n_days'])} days)",
-                       loc="left", fontsize=10)
+                       loc="left", fontsize=TITLE_FS)
 
-    axes[0].legend(loc="upper left", fontsize=8, frameon=False)
-    finish(fig, axes, "Weekday rush-hour PM2.5 individuals charts, Aug 1 – Oct 27, 2026 "
-           "(limits from full period; dashed = EPA reference lines)", path)
+    finish(fig, axes, "Weekday rush-hour PM2.5 individuals charts, Aug 1 – Oct 27, 2026\n"
+           "(limits from full period; dashed = EPA reference lines)", path,
+           axes[0].get_legend_handles_labels()[0])
 
 
 def plot_moving_range(charts, limits, path):
-    fig, axes = plt.subplots(len(ORDER), 1, figsize=(12, 2.6 * len(ORDER)), sharex=True)
+    fig, axes = plt.subplots(len(ORDER), 1, figsize=(FIG_W, 2.9 * len(ORDER)), sharex=True)
     for ax_mr, name in zip(axes, ORDER):
         d = charts[charts["monitor"] == name]
         lim = limits.set_index("monitor").loc[name]
 
         line = with_gap_breaks(d, "moving_range")
-        ax_mr.plot(line["date"], line["moving_range"], color=INK, lw=1.2, marker="o", ms=3.5)
-        ax_mr.axhline(lim["mr_bar"], color="#2E6DB4", lw=1.2)
-        ax_mr.axhline(lim["mr_ucl"], color=FLAG, lw=1.2)
+        ax_mr.plot(line["date"], line["moving_range"], color=INK, lw=LW, marker="o", ms=MS)
+        ax_mr.axhline(lim["mr_bar"], color="#2E6DB4", lw=LW)
+        ax_mr.axhline(lim["mr_ucl"], color=FLAG, lw=LW)
         mr_out = d[d["mr_above_ucl"]]
-        ax_mr.scatter(mr_out["date"], mr_out["moving_range"], s=60, marker="D",
+        ax_mr.scatter(mr_out["date"], mr_out["moving_range"], s=110, marker="D",
                       color=FLAG, zorder=5, label="beyond control limit")
-        x_end = d["date"].max() + pd.Timedelta(days=1)
-        ax_mr.text(x_end, lim["mr_ucl"], f"UCL {lim['mr_ucl']:.1f}", fontsize=8, va="center")
-        ax_mr.text(x_end, lim["mr_bar"], f"MR̄ {lim['mr_bar']:.1f}", fontsize=8, va="center")
+        label_lines(ax_mr, [(lim["mr_ucl"], f"UCL {lim['mr_ucl']:.1f}"),
+                         (lim["mr_bar"], f"MR̄ {lim['mr_bar']:.1f}")])
         ax_mr.set_ylabel("Moving range")
-        ax_mr.set_title(f"{name}: moving range", loc="left", fontsize=10)
+        ax_mr.set_title(f"{name}: moving range", loc="left", fontsize=TITLE_FS)
 
-    axes[0].legend(loc="upper left", fontsize=8, frameon=False)
-    finish(fig, axes, "Weekday rush-hour PM2.5 moving-range charts, Aug 1 – Oct 27, 2026 "
-           "(limits from full period)", path)
+    handles = [h for ax in axes for h in ax.get_legend_handles_labels()[0]][:1]
+    finish(fig, axes, "Weekday rush-hour PM2.5 moving-range charts, Aug 1 – Oct 27, 2026\n"
+           "(limits from full period)", path, handles)
 
 
 def main():
