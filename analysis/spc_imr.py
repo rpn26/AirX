@@ -27,6 +27,14 @@ MONITORS = {
     "36085NY03820": "SI Expwy",
 }
 ORDER = list(MONITORS.values())
+# Borough from the county FIPS code in each site ID (061, 005, 047, 081, 085)
+BOROUGH = {
+    "Midtown-DOT": "Manhattan",
+    "Cross Bronx Expy": "Bronx",
+    "BQE": "Brooklyn",
+    "Van Wyck": "Queens",
+    "SI Expwy": "Staten Island",
+}
 
 START, END = "2026-08-01", "2026-10-27"
 HOLIDAYS = ["2026-09-07", "2026-10-12"]  # Labor Day, Columbus Day
@@ -145,7 +153,7 @@ def finish(fig, axes, title, path, handles):
         ax.grid(axis="y", color="#E5E5E5", lw=0.8)
         ax.spines[["top", "right"]].set_visible(False)
     axes[-1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
-    fig.suptitle(title, fontsize=SUPTITLE_FS)
+    fig.suptitle(title, fontsize=SUPTITLE_FS, fontweight="bold")
     height = fig.get_figheight()  # title + legend need a fixed ~1 in, not a fraction
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - 0.70 / height),
                ncol=len(handles), fontsize=LABEL_FS, frameon=False)
@@ -166,21 +174,25 @@ def plot_individuals(charts, limits, path):
         ax_i.axhline(lim["center_line"], color="#2E6DB4", lw=LW)
         for y in (lim["ucl"], lim["lcl"]):
             ax_i.axhline(y, color=FLAG, lw=LW)
-        ax_i.axhline(EPA_24HR, color=MUTED, lw=1.6, ls="--")
         ax_i.axhline(EPA_ANNUAL, color=MUTED, lw=1.6, ls="--")
+        labels = [(lim["ucl"], f"UCL {lim['ucl']:.1f}"),
+                  (lim["center_line"], f"CL {lim['center_line']:.1f}"),
+                  (lim["lcl"], f"LCL {lim['lcl']:.1f}"), (EPA_ANNUAL, "EPA annual 9")]
 
         out = d[d["above_ucl"] | d["below_lcl"]]
         ax_i.scatter(out["date"], out["pm25"], s=110, marker="D", color=FLAG,
                      zorder=5, label="beyond control limit")
 
-        ax_i.set_ylim(min(0, lim["lcl"]) - 1, max(EPA_24HR, d["pm25"].max()) + 3)
-        label_lines(ax_i, [(lim["ucl"], f"UCL {lim['ucl']:.1f}"),
-                          (lim["center_line"], f"CL {lim['center_line']:.1f}"),
-                          (lim["lcl"], f"LCL {lim['lcl']:.1f}"),
-                          (EPA_24HR, "EPA 24-hr 35"), (EPA_ANNUAL, "EPA annual 9")])
+        # Fit the axis to the data; the EPA 24-hr line only shows where readings reach it
+        top = max(lim["ucl"], d["pm25"].max()) + 3
+        if top > EPA_24HR:
+            ax_i.axhline(EPA_24HR, color=MUTED, lw=1.6, ls="--")
+            labels.append((EPA_24HR, "EPA 24-hr 35"))
+        ax_i.set_ylim(min(0, lim["lcl"]) - 1, top)
+        label_lines(ax_i, labels)
         ax_i.set_ylabel("PM2.5 (µg/m³)")
-        ax_i.set_title(f"{name}: individuals (n={int(lim['n_days'])} days)",
-                       loc="left", fontsize=TITLE_FS)
+        ax_i.set_title(f"{BOROUGH[name]}: {name} individuals (n={int(lim['n_days'])} days)",
+                       loc="left", fontsize=TITLE_FS, fontweight="bold")
 
     finish(fig, axes, "Weekday rush-hour PM2.5 individuals charts, Aug 1 – Oct 27, 2026\n"
            "(limits from full period; dashed = EPA reference lines)", path,
@@ -203,7 +215,8 @@ def plot_moving_range(charts, limits, path):
         label_lines(ax_mr, [(lim["mr_ucl"], f"UCL {lim['mr_ucl']:.1f}"),
                          (lim["mr_bar"], f"MR̄ {lim['mr_bar']:.1f}")])
         ax_mr.set_ylabel("Moving range")
-        ax_mr.set_title(f"{name}: moving range", loc="left", fontsize=TITLE_FS)
+        ax_mr.set_title(f"{BOROUGH[name]}: {name} moving range", loc="left",
+                        fontsize=TITLE_FS, fontweight="bold")
 
     handles = [h for ax in axes for h in ax.get_legend_handles_labels()[0]][:1]
     finish(fig, axes, "Weekday rush-hour PM2.5 moving-range charts, Aug 1 – Oct 27, 2026\n"
