@@ -1,0 +1,6 @@
+Borough,Monitor,Days,Mean / center line (µg/m³),95% CI lower (µg/m³),95% CI upper (µg/m³),Bootstrap SE
+Manhattan,Midtown-DOT,60,11.80,10.65,13.05,0.61
+Bronx,Cross Bronx Expy,48,7.60,6.64,8.70,0.53
+Brooklyn,BQE,52,6.79,6.07,7.55,0.37
+Queens,Van Wyck,57,6.96,6.12,7.88,0.45
+Staten Island,SI Expwy,60,7.62,6.74,8.50,0.44
