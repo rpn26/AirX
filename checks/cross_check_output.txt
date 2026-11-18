@@ -1,0 +1,40 @@
+== 1. Daily rush-hour PM2.5, three pipelines
+rows G3/G1/G2: 277 277 277 | joined: 277 | any missing: 0 
+max |G3-G1| = 3.552714e-15  max |G3-G2| = 3.552714e-15 
+
+== 2. Control limits with exact d2 = 1.128 vs Roman's simulated d2
+           monitor  n    mean  mrbar ucl_exact lcl_exact above_exact ucl_owyn lcl_owyn ucl_roman d2_roman above_roman
+1              BQE 52  6.7915 2.4749    13.374  0.209215           1   13.374    0.209    13.456   1.1142           1
+2 Cross Bronx Expy 48  7.6027 2.9318    15.400 -0.194539           3   15.400   -0.195    15.560   1.1053           1
+3      Midtown-DOT 60 11.7978 4.0119    22.468  1.127812           1   22.468    1.128    22.400   1.1352           1
+4         SI Expwy 60  7.6162 2.8587    15.219  0.013191           4   15.219    0.013    15.254   1.1228           4
+5         Van Wyck 57  6.9594 2.9522    14.811 -0.892133           2   14.811   -0.892    14.840   1.1238           2
+values within 0.2 of the exact UCL:
+           monitor       date     pm ucl_exact
+1 Cross Bronx Expy 2026-08-11 15.511    15.400
+2 Cross Bronx Expy 2026-10-02 15.419    15.400
+3         SI Expwy 2026-08-11 15.319    15.219
+
+== 3. ER visits: Roman's analysis table vs raw EpiQuery files
+matched rows: 2216 of 2216 | max |diff| = 0 | age groups in G2: Ages 0-4 years; Ages 18-64 years; Ages 5-17 years; Ages 65+ years 
+All-ages count vs sum of the four age groups: equal on 880 of 880 borough-days; max gap 0 
+
+== 4. Weather: G2 rush-hour vs G3 daily mean (Central Park)
+days: 60 | temp: rush mean 68.7 daily mean 68.4 r = 0.983 | RH: rush 68.6 daily 70.1 r = 0.931 
+
+== 5. G3 headline (asthma, all ages, high vs normal) under each weather definition
+rows: 277 high: 91 normal: 186 
+daily-mean weather (as in report): +1.134 (SE 1.23, p = 0.358) 
+rush-hour weather (as Research Design says): +1.203 (SE 1.25, p = 0.335) 
+rush-hour weather + day of week: +1.413 (SE 1.25, p = 0.261) 
+
+== 6. Independent refit of Roman's multivariate model in R (negative binomial), % change per 10 ug/m3
+      outcome   age  r_pct       r_p roman_pct   roman_p
+1      Asthma   0-4  4.950 7.943e-01     4.950 7.949e-01
+2      Asthma 18-64 -1.183 8.200e-01    -1.183 8.206e-01
+3      Asthma  5-17 20.539 9.790e-02    20.539 9.847e-02
+4      Asthma   65+  2.585 7.764e-01     2.585 7.766e-01
+5 Respiratory   0-4 38.703 3.758e-09    38.703 8.871e-09
+6 Respiratory 18-64  5.389 3.556e-02     5.389 3.631e-02
+7 Respiratory  5-17 22.353 1.728e-02    22.353 2.051e-02
+8 Respiratory   65+  9.821 5.970e-04     9.821 6.140e-04
