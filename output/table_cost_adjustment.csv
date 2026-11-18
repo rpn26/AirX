@@ -1,0 +1,6 @@
+step,factor,cost_per_visit
+"Casey et al. (2022) median, Florida 2014",1,597
+x general inflation (CPI-U all items),1.4213174168694243,848.5264978710463
+x healthcare above inflation (CPI-U hospital services / all items),1.1680505544254947,991.121846282999
+"x location (BEA RPP, NYC metro / Florida)",1.0884696462761327,1078.8060454402034
+"sensitivity: CPI-U medical care instead of hospital services, x location",1.4854278771424456,886.8004426540399

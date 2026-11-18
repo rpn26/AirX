@@ -36,6 +36,27 @@ cost_base = 597
 cost_low  = 371
 cost_high = 980
 
+# Cost adjustment: 2014 Florida dollars -> 2026 New York City dollars.
+# The Preliminary Results report said the $597 would be adjusted for inflation,
+# rising healthcare costs and location. Each factor below is one of those three.
+# Sources (retrieved 2026-11-17):
+#   BLS CPI-U, U.S. city average, not seasonally adjusted (api.bls.gov):
+#     all items                     CUUR0000SA0 : 2014 annual avg 236.736; Aug/Sep/Oct 2026 = 334.980, 336.940, 337.511
+#     hospital and related services CUUR0000SEMD: 2014 annual avg  66.707; Aug/Sep/Oct 2026 = 110.022, 110.720, 111.493
+#     medical care (sensitivity)    CUUR0000SAM : 2014 annual avg 435.292; Aug/Sep/Oct 2026 = 593.003, 593.651, 595.467
+#   BEA regional price parities, all items, 2024 (latest year; fred.stlouisfed.org):
+#     New York-Newark-Jersey City MSA (RPPALL35620) 112.563; Florida (FLRPPALL) 103.414
+cpi_all_2014  = 236.736; cpi_all_2026  = mean(c(334.980, 336.940, 337.511))
+cpi_hosp_2014 =  66.707; cpi_hosp_2026 = mean(c(110.022, 110.720, 111.493))
+cpi_med_2014  = 435.292; cpi_med_2026  = mean(c(593.003, 593.651, 595.467))
+rpp_nyc = 112.563; rpp_florida = 103.414
+
+adj_inflation  = cpi_all_2026 / cpi_all_2014                       # general inflation, 2014 -> study window
+adj_healthcare = (cpi_hosp_2026 / cpi_hosp_2014) / adj_inflation   # hospital prices rising faster than inflation
+adj_location   = rpp_nyc / rpp_florida                             # New York City area vs Florida price level
+adj_total      = adj_inflation * adj_healthcare * adj_location
+cost_adj       = cost_base * adj_total                             # 2026 NYC dollars per asthma ER visit
+
 n_boot = 1000
 
 # Weekdays in a year (approx.), used only for the annualized line
@@ -273,6 +294,41 @@ table_fin = bind_rows(
   summarize_boot(scale_cost(boot_fin, cost_high), "high ($980)")
 )
 
+# Same bootstrap draws, cost per visit adjusted to 2026 NYC dollars (median and IQR).
+# Scaling by a constant moves the dollars but not the sign or significance.
+adj_label = function(x) paste0("adjusted ($", format(round(x), big.mark = ","), ", 2026 NYC)")
+table_fin_adj = bind_rows(
+  summarize_boot(scale_cost(boot_fin, cost_low  * adj_total), adj_label(cost_low  * adj_total)),
+  summarize_boot(scale_cost(boot_fin, cost_adj),              adj_label(cost_adj)),
+  summarize_boot(scale_cost(boot_fin, cost_high * adj_total), adj_label(cost_high * adj_total))
+)
+
+# The three adjustment factors, with the cost per visit after each step
+table_adj = tibble(
+  step   = c("Casey et al. (2022) median, Florida 2014", "x general inflation (CPI-U all items)",
+             "x healthcare above inflation (CPI-U hospital services / all items)",
+             "x location (BEA RPP, NYC metro / Florida)",
+             "sensitivity: CPI-U medical care instead of hospital services, x location"),
+  factor = c(1, adj_inflation, adj_healthcare, adj_location, (cpi_med_2026 / cpi_med_2014) * adj_location),
+  cost_per_visit = c(cost_base, cost_base * adj_inflation, cost_base * adj_inflation * adj_healthcare,
+                     cost_adj, cost_base * (cpi_med_2026 / cpi_med_2014) * adj_location)
+)
+
+# Point estimates (observed data, no resampling) with the bootstrap 95% CI.
+# These are the dollar figures to quote; table_financial.csv 'estimate' is the bootstrap median.
+point_table = function(cost, label) {
+  b = scale_cost(boot_fin, cost)
+  tibble(
+    cost_case = label,
+    quantity  = c("cost_a", "cost_b", "savings"),
+    point     = c(point_fin$cost_a, point_fin$cost_b, point_fin$savings) * cost,
+    lower     = c(quantile(b$cost_a, 0.025), quantile(b$cost_b, 0.025), quantile(b$savings, 0.025)),
+    upper     = c(quantile(b$cost_a, 0.975), quantile(b$cost_b, 0.975), quantile(b$savings, 0.975))
+  )
+}
+table_fin_point = bind_rows(point_table(cost_base, "base ($597, Florida 2014)"),
+                            point_table(cost_adj, adj_label(cost_adj)))
+
 # Share of bootstrap runs where high-PM days had MORE asthma visits
 prob_positive = mean(boot_fin$excess > 0)
 
@@ -287,6 +343,9 @@ write_csv(tests_midtown,  "output/tests_midtown_vs_others.csv")
 write_csv(table_er,       "output/table_er_high_vs_normal.csv")
 write_csv(tests_borough,  "output/tests_asthma_by_borough.csv")
 write_csv(table_fin,      "output/table_financial.csv")
+write_csv(table_fin_adj,  "output/table_financial_adjusted.csv")
+write_csv(table_fin_point,"output/table_financial_point.csv")
+write_csv(table_adj,      "output/table_cost_adjustment.csv")
 
 # Figure: mean rush-hour PM2.5 with 95% bootstrap CI
 p1 = ggplot(table_pm, aes(x = reorder(monitor, mean_pm), y = mean_pm)) +
@@ -318,12 +377,33 @@ p2 = ggplot(fig_fin, aes(x = quantity, y = estimate)) +
   theme_classic()
 ggsave("output/fig_financial.png", p2, width = 7, height = 4, dpi = 200)
 
+# Figure: same scenarios with the cost per visit in 2026 NYC dollars (point estimates)
+fig_adj = table_fin_point %>%
+  filter(cost_case != "base ($597, Florida 2014)") %>%
+  mutate(quantity = recode(quantity, cost_a = "Scenario A (observed)",
+                           cost_b = "Scenario B (Midtown -15%)", savings = "Savings (A - B)"),
+         quantity = factor(quantity, levels = c("Scenario A (observed)",
+                                                "Scenario B (Midtown -15%)", "Savings (A - B)")))
+p3 = ggplot(fig_adj, aes(x = quantity, y = point)) +
+  geom_col(fill = "grey70") +
+  geom_errorbar(aes(ymin = lower, ymax = upper), width = 0.2) +
+  geom_hline(yintercept = 0) +
+  scale_y_continuous(labels = scales::label_dollar()) +
+  labs(x = NULL, y = "Asthma ER cost, study window (2026 NYC USD), 95% bootstrap CI",
+       title = "Estimated asthma ER cost tied to high-PM2.5 days, adjusted cost per visit",
+       caption = paste0("Cost per visit: $", format(round(cost_adj), big.mark = ","),
+                        " = $597 (Casey et al., 2022) x inflation x hospital prices x NYC location. 1,000 bootstrap runs.")) +
+  theme_classic()
+ggsave("output/fig_financial_adjusted.png", p3, width = 7, height = 4, dpi = 200)
+
 options(width = 140, pillar.sigfig = 4)
 cat("\n=== 1. PM2.5 by monitor (compare to Table 1) ===\n"); print(as.data.frame(table_pm), digits = 3)
 cat("\n=== 2. Midtown vs each other monitor (Welch t-test) ===\n"); print(as.data.frame(tests_midtown), digits = 3)
 cat("\n=== 3. ER visits, high vs normal PM2.5 days (within borough) ===\n"); print(as.data.frame(table_er), digits = 3)
 cat("\n=== 3b. Asthma (all ages) by borough ===\n"); print(as.data.frame(tests_borough), digits = 3)
 cat("\n=== 4. Financial impact (study window) ===\n"); print(as.data.frame(table_fin), digits = 3)
+cat("\n=== 4b. Cost per visit adjusted to 2026 NYC dollars ===\n"); print(as.data.frame(table_adj), digits = 5)
+cat("\n=== 4c. Dollar figures to quote: point estimate with bootstrap 95% CI ===\n"); print(as.data.frame(table_fin_point), digits = 6)
 cat("\nPoint estimates (no bootstrap): failure days A =", point_fin$fail_a,
     "| B =", point_fin$fail_b, "| excess visits per failure day =", round(point_fin$excess, 2), "\n")
 cat("Share of bootstrap runs with excess > 0:", round(prob_positive, 3), "\n")
