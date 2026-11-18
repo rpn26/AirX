@@ -1,0 +1,8 @@
+# Same versions as the SYSEN 5300 course functions (timothyfraser/sysen)
+pandas==2.3.3
+numpy==2.3.5
+scipy==1.16.3
+statsmodels==0.14.5
+patsy==1.0.2
+plotnine==0.15.1
+matplotlib==3.10.7

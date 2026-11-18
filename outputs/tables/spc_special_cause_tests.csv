@@ -1,0 +1,81 @@
+borough,chart,test_id,passed,description,where
+Manhattan,Individuals,1,False,One point beyond zone A (outside the control limits),2026-09-01
+Manhattan,Individuals,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-11, 2026-08-12, 2026-08-13"
+Manhattan,Individuals,3,False,Four out of five points in a row beyond zone C (same side),"2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29"
+Manhattan,Individuals,4,False,Eight points in a row on the same side of the centerline,"2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Manhattan,Individuals,5,True,Six points in a row steadily increasing or decreasing,
+Manhattan,Individuals,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Manhattan,Individuals,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Manhattan,Individuals,8,True,Fourteen points in a row alternating up and down,
+Manhattan,Moving range,1,False,One point beyond zone A (outside the control limits),"2026-09-01, 2026-09-02"
+Manhattan,Moving range,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-04, 2026-08-05, 2026-08-06, 2026-08-19, 2026-08-20, 2026-08-21, 2026-08-24, 2026-08-25, 2026-08-26, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23"
+Manhattan,Moving range,3,False,Four out of five points in a row beyond zone C (same side),"2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21, 2026-08-24, 2026-08-25, 2026-08-26, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Manhattan,Moving range,4,True,Eight points in a row on the same side of the centerline,
+Manhattan,Moving range,5,False,Six points in a row steadily increasing or decreasing,"2026-08-12, 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28"
+Manhattan,Moving range,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Manhattan,Moving range,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Manhattan,Moving range,8,True,Fourteen points in a row alternating up and down,
+Bronx,Individuals,1,False,One point beyond zone A (outside the control limits),2026-08-13
+Bronx,Individuals,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-11, 2026-08-12, 2026-08-13, 2026-09-30, 2026-10-01, 2026-10-02, 2026-10-05"
+Bronx,Individuals,3,False,Four out of five points in a row beyond zone C (same side),"2026-08-05, 2026-08-06, 2026-08-07, 2026-08-10, 2026-08-11, 2026-08-12, 2026-08-13, 2026-08-14, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Bronx,Individuals,4,False,Eight points in a row on the same side of the centerline,"2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Bronx,Individuals,5,True,Six points in a row steadily increasing or decreasing,
+Bronx,Individuals,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Bronx,Individuals,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Bronx,Individuals,8,True,Fourteen points in a row alternating up and down,
+Bronx,Moving range,1,True,One point beyond zone A (outside the control limits),
+Bronx,Moving range,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-17, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Bronx,Moving range,3,False,Four out of five points in a row beyond zone C (same side),"2026-08-11, 2026-08-12, 2026-08-13, 2026-08-14, 2026-08-17, 2026-09-03, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23"
+Bronx,Moving range,4,True,Eight points in a row on the same side of the centerline,
+Bronx,Moving range,5,True,Six points in a row steadily increasing or decreasing,
+Bronx,Moving range,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Bronx,Moving range,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Bronx,Moving range,8,True,Fourteen points in a row alternating up and down,
+Brooklyn,Individuals,1,False,One point beyond zone A (outside the control limits),2026-10-02
+Brooklyn,Individuals,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-11, 2026-08-12, 2026-08-13, 2026-09-30, 2026-10-01, 2026-10-02, 2026-10-05"
+Brooklyn,Individuals,3,False,Four out of five points in a row beyond zone C (same side),"2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Brooklyn,Individuals,4,False,Eight points in a row on the same side of the centerline,"2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Brooklyn,Individuals,5,True,Six points in a row steadily increasing or decreasing,
+Brooklyn,Individuals,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Brooklyn,Individuals,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Brooklyn,Individuals,8,True,Fourteen points in a row alternating up and down,
+Brooklyn,Moving range,1,True,One point beyond zone A (outside the control limits),
+Brooklyn,Moving range,2,False,Two out of three points in a row beyond zone B (same side),"2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-10-07, 2026-10-08, 2026-10-09, 2026-10-13, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Brooklyn,Moving range,3,False,Four out of five points in a row beyond zone C (same side),"2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23"
+Brooklyn,Moving range,4,False,Eight points in a row on the same side of the centerline,"2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21, 2026-09-03, 2026-09-04, 2026-09-08"
+Brooklyn,Moving range,5,False,Six points in a row steadily increasing or decreasing,"2026-08-12, 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21"
+Brooklyn,Moving range,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Brooklyn,Moving range,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Brooklyn,Moving range,8,True,Fourteen points in a row alternating up and down,
+Queens,Individuals,1,False,One point beyond zone A (outside the control limits),"2026-08-13, 2026-09-01"
+Queens,Individuals,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-11, 2026-08-12, 2026-08-13, 2026-08-28, 2026-08-31, 2026-09-01"
+Queens,Individuals,3,False,Four out of five points in a row beyond zone C (same side),"2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26, 2026-10-27"
+Queens,Individuals,4,False,Eight points in a row on the same side of the centerline,"2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Queens,Individuals,5,True,Six points in a row steadily increasing or decreasing,
+Queens,Individuals,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Queens,Individuals,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Queens,Individuals,8,True,Fourteen points in a row alternating up and down,
+Queens,Moving range,1,False,One point beyond zone A (outside the control limits),"2026-09-01, 2026-09-02"
+Queens,Moving range,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-31, 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-07, 2026-10-08, 2026-10-09, 2026-10-13, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Queens,Moving range,3,False,Four out of five points in a row beyond zone C (same side),"2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-16, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Queens,Moving range,4,True,Eight points in a row on the same side of the centerline,
+Queens,Moving range,5,False,Six points in a row steadily increasing or decreasing,"2026-08-26, 2026-08-27, 2026-08-28, 2026-08-31, 2026-09-01, 2026-09-02"
+Queens,Moving range,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Queens,Moving range,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Queens,Moving range,8,True,Fourteen points in a row alternating up and down,
+Staten Island,Individuals,1,False,One point beyond zone A (outside the control limits),"2026-08-11, 2026-08-13, 2026-09-01, 2026-10-02"
+Staten Island,Individuals,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-11, 2026-08-12, 2026-08-13"
+Staten Island,Individuals,3,False,Four out of five points in a row beyond zone C (same side),"2026-08-05, 2026-08-06, 2026-08-07, 2026-08-10, 2026-08-11, 2026-08-12, 2026-08-13, 2026-08-14, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Staten Island,Individuals,4,False,Eight points in a row on the same side of the centerline,"2026-08-06, 2026-08-07, 2026-08-10, 2026-08-11, 2026-08-12, 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21, 2026-08-24, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Staten Island,Individuals,5,False,Six points in a row steadily increasing or decreasing,"2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18"
+Staten Island,Individuals,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Staten Island,Individuals,7,True,"Eight points in a row on both sides of the centerline, none in zone C",
+Staten Island,Individuals,8,True,Fourteen points in a row alternating up and down,
+Staten Island,Moving range,1,False,One point beyond zone A (outside the control limits),2026-09-02
+Staten Island,Moving range,2,False,Two out of three points in a row beyond zone B (same side),"2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-31, 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23, 2026-10-26"
+Staten Island,Moving range,3,False,Four out of five points in a row beyond zone C (same side),"2026-09-02, 2026-09-03, 2026-09-04, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30, 2026-10-01, 2026-10-19, 2026-10-20, 2026-10-21, 2026-10-22, 2026-10-23"
+Staten Island,Moving range,4,True,Eight points in a row on the same side of the centerline,
+Staten Island,Moving range,5,True,Six points in a row steadily increasing or decreasing,
+Staten Island,Moving range,6,True,Fifteen points in a row in zone C (above and below the centerline),
+Staten Island,Moving range,7,False,"Eight points in a row on both sides of the centerline, none in zone C","2026-09-18, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30"
+Staten Island,Moving range,8,True,Fourteen points in a row alternating up and down,

@@ -1,0 +1,75 @@
+monitor,date,pm25,n_readings,moving_range,above_ucl,below_lcl,mr_above_ucl,in_run_8,advisory_signal
+Midtown-DOT,2026-09-01,34.582499999999996,8,21.346249999999998,True,False,True,False,True
+Midtown-DOT,2026-09-02,11.7525,8,22.83,False,False,True,False,False
+Midtown-DOT,2026-09-21,6.06875,8,7.018750000000001,False,False,False,True,False
+Midtown-DOT,2026-09-22,8.62375,8,2.5549999999999997,False,False,False,True,False
+Midtown-DOT,2026-09-23,6.605,8,2.018749999999999,False,False,False,True,False
+Midtown-DOT,2026-09-24,6.7025,8,0.09749999999999925,False,False,False,True,False
+Midtown-DOT,2026-09-25,6.77375,8,0.07125000000000004,False,False,False,True,False
+Midtown-DOT,2026-09-28,6.733750000000001,8,0.03999999999999915,False,False,False,True,False
+Midtown-DOT,2026-09-29,8.51375,8,1.7799999999999994,False,False,False,True,False
+Midtown-DOT,2026-09-30,11.697500000000002,8,3.1837500000000016,False,False,False,True,False
+Cross Bronx Expy,2026-08-11,15.51125,8,4.4625,True,False,False,False,True
+Cross Bronx Expy,2026-08-13,17.91125,8,8.774999999999999,True,False,False,False,True
+Cross Bronx Expy,2026-09-21,3.78625,8,4.4425,False,False,False,True,False
+Cross Bronx Expy,2026-09-22,4.8,8,1.01375,False,False,False,True,False
+Cross Bronx Expy,2026-09-23,3.73125,8,1.0687499999999996,False,False,False,True,False
+Cross Bronx Expy,2026-09-24,4.2825,8,0.5512499999999996,False,False,False,True,False
+Cross Bronx Expy,2026-09-25,4.90375,8,0.6212499999999999,False,False,False,True,False
+Cross Bronx Expy,2026-09-28,3.10125,8,1.8024999999999998,False,False,False,True,False
+Cross Bronx Expy,2026-09-29,5.0600000000000005,8,1.9587500000000007,False,False,False,True,False
+Cross Bronx Expy,2026-09-30,6.32,8,1.2599999999999998,False,False,False,True,False
+Cross Bronx Expy,2026-10-02,15.41875,8,2.4087499999999995,True,False,False,False,True
+BQE,2026-09-21,3.32125,8,4.59875,False,False,False,True,False
+BQE,2026-09-22,4.7175,8,1.3962500000000002,False,False,False,True,False
+BQE,2026-09-23,3.19625,8,1.5212500000000002,False,False,False,True,False
+BQE,2026-09-24,3.95375,8,0.7574999999999998,False,False,False,True,False
+BQE,2026-09-25,4.435,8,0.48124999999999973,False,False,False,True,False
+BQE,2026-09-28,3.26125,8,1.1737499999999996,False,False,False,True,False
+BQE,2026-09-29,4.54,8,1.27875,False,False,False,True,False
+BQE,2026-09-30,6.24125,8,1.70125,False,False,False,True,False
+BQE,2026-10-02,15.12,8,2.8512499999999985,True,False,False,False,True
+BQE,2026-10-05,6.05625,8,9.063749999999999,False,False,True,False,False
+BQE,2026-10-15,3.4775,8,8.670000000000002,False,False,True,False,False
+Van Wyck,2026-08-13,15.29875,8,7.3975,True,False,False,False,True
+Van Wyck,2026-09-01,20.0,8,12.85125,True,False,True,False,True
+Van Wyck,2026-09-02,3.70375,8,16.29625,False,False,True,False,False
+Van Wyck,2026-09-11,4.2212499999999995,8,3.267500000000001,False,False,False,True,False
+Van Wyck,2026-09-14,4.79625,8,0.5750000000000002,False,False,False,True,False
+Van Wyck,2026-09-15,4.28625,8,0.5099999999999998,False,False,False,True,False
+Van Wyck,2026-09-16,5.36875,8,1.0825000000000005,False,False,False,True,False
+Van Wyck,2026-09-17,6.577500000000001,8,1.2087500000000002,False,False,False,True,False
+Van Wyck,2026-09-18,6.79125,8,0.21374999999999922,False,False,False,True,False
+Van Wyck,2026-09-21,2.8325,8,3.9587499999999998,False,False,False,True,False
+Van Wyck,2026-09-22,3.995,8,1.1625,False,False,False,True,False
+Van Wyck,2026-09-23,3.3200000000000003,8,0.6749999999999998,False,False,False,True,False
+Van Wyck,2026-09-24,3.7075,8,0.38749999999999973,False,False,False,True,False
+Van Wyck,2026-09-25,3.7775,8,0.06999999999999984,False,False,False,True,False
+Van Wyck,2026-09-28,3.04125,8,0.7362500000000001,False,False,False,True,False
+Van Wyck,2026-09-29,5.5225,8,2.48125,False,False,False,True,False
+Van Wyck,2026-09-30,5.39,8,0.13250000000000028,False,False,False,True,False
+SI Expwy,2026-08-06,13.723749999999999,8,7.381249999999999,False,False,False,True,True
+SI Expwy,2026-08-07,10.2575,8,3.4662499999999987,False,False,False,True,True
+SI Expwy,2026-08-10,10.94625,8,0.6887499999999989,False,False,False,True,True
+SI Expwy,2026-08-11,15.318750000000001,8,4.372500000000002,True,False,False,True,True
+SI Expwy,2026-08-12,8.29875,8,7.020000000000001,False,False,False,True,True
+SI Expwy,2026-08-13,16.825,8,8.52625,True,False,False,True,True
+SI Expwy,2026-08-14,11.26375,8,5.561249999999999,False,False,False,True,True
+SI Expwy,2026-08-17,8.68375,8,2.58,False,False,False,True,True
+SI Expwy,2026-08-18,8.51625,8,0.16750000000000043,False,False,False,True,True
+SI Expwy,2026-08-19,8.3725,8,0.14374999999999893,False,False,False,True,True
+SI Expwy,2026-08-20,11.053749999999999,8,2.6812499999999986,False,False,False,True,True
+SI Expwy,2026-08-21,9.04875,8,2.004999999999999,False,False,False,True,True
+SI Expwy,2026-08-24,9.89125,8,0.8424999999999994,False,False,False,True,True
+SI Expwy,2026-09-01,17.57,8,8.89375,True,False,False,False,True
+SI Expwy,2026-09-02,5.078749999999999,8,12.49125,False,False,True,False,False
+SI Expwy,2026-09-21,3.51375,8,5.991250000000001,False,False,False,True,False
+SI Expwy,2026-09-22,5.02375,8,1.5099999999999998,False,False,False,True,False
+SI Expwy,2026-09-23,3.53625,8,1.4874999999999998,False,False,False,True,False
+SI Expwy,2026-09-24,4.1987499999999995,8,0.6624999999999996,False,False,False,True,False
+SI Expwy,2026-09-25,4.465,8,0.2662500000000003,False,False,False,True,False
+SI Expwy,2026-09-28,3.96375,8,0.5012499999999998,False,False,False,True,False
+SI Expwy,2026-09-29,4.91875,8,0.9550000000000001,False,False,False,True,False
+SI Expwy,2026-09-30,5.858750000000001,8,0.9400000000000004,False,False,False,True,False
+SI Expwy,2026-10-02,16.63125,8,5.612500000000001,True,False,False,False,True
+SI Expwy,2026-10-05,6.79125,8,9.840000000000002,False,False,True,False,False
