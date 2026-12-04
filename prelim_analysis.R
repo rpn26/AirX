@@ -9,7 +9,7 @@
 #   4. Financial impact: (failure days) x (excess ER visits per failure day)
 #      x (cost per ER visit), Scenario A vs Scenario B, bootstrapped 1,000x
 #
-# Run from the AirX-main folder:  Rscript prelim_analysis.R
+# Run from the repo root:  Rscript prelim_analysis.R
 # Outputs go to output/
 
 library(dplyr)
@@ -53,9 +53,9 @@ sites = tibble(
 holidays = as.Date(c("2026-09-07", "2026-10-12"))  # Labor Day, Columbus Day
 
 pm_hourly = bind_rows(
-  read_csv("August_PM2.5.csv",    col_types = "dccd"),
-  read_csv("September_PM2.5.csv", col_types = "dccd"),
-  read_csv("October_PM2.5.csv",   col_types = "dccd")
+  read_csv("data/August_PM2.5.csv",    col_types = "dccd"),
+  read_csv("data/September_PM2.5.csv", col_types = "dccd"),
+  read_csv("data/October_PM2.5.csv",   col_types = "dccd")
 ) %>%
   inner_join(sites, by = "SiteID") %>%
   mutate(
@@ -148,11 +148,11 @@ read_er = function(file) {
            visits = as.numeric(gsub(",", "", visits)))  # e.g. "1,016"
 }
 
-er = bind_rows(read_er("Asthma_Data.csv"), read_er("Respiratory.csv")) %>%
+er = bind_rows(read_er("data/Asthma_Data.csv"), read_er("data/Respiratory.csv")) %>%
   filter(borough != "Citywide")
 
 # Daily Central Park temperature (F) and relative humidity (%)
-weather = read_csv("NYC_centralpark_weather_2026-08-01_to_2026-10-27.csv",
+weather = read_csv("data/NYC_centralpark_weather_2026-08-01_to_2026-10-27.csv",
                    col_types = "cccc") %>%
   mutate(date = as.Date(substr(valid, 1, 10)),
          tmpf = suppressWarnings(as.numeric(tmpf)),   # "M" = missing
