@@ -1,0 +1,156 @@
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+=== 1. PM2.5 by monitor (compare to Table 1) ===
+        borough          monitor days mean_pm mrbar sigma    lcl  ucl max_pm days_gt_ucl days_gt_thr pct_gt_thr ci_lower ci_upper boot_se
+1     Manhattan      Midtown-DOT   60   11.80  4.01  3.56 1.1278 22.5   34.6           1          41       68.3    10.65    13.05   0.614
+2 Staten Island         SI Expwy   60    7.62  2.86  2.53 0.0132 15.2   17.6           4          17       28.3     6.74     8.50   0.444
+3         Bronx Cross Bronx Expy   48    7.60  2.93  2.60 0.0000 15.4   17.9           3          14       29.2     6.64     8.70   0.527
+4        Queens         Van Wyck   57    6.96  2.95  2.62 0.0000 14.8   20.0           2          11       19.3     6.12     7.88   0.454
+5      Brooklyn              BQE   52    6.79  2.47  2.19 0.2092 13.4   15.1           1           8       15.4     6.07     7.55   0.374
+
+=== 2. Midtown vs each other monitor (Welch t-test) ===
+           monitor diff    t        p diff_lower diff_upper
+1              BQE 5.01 6.87 6.48e-10       3.56       6.45
+2 Cross Bronx Expy 4.20 5.20 9.82e-07       2.60       5.79
+3         SI Expwy 4.18 5.45 3.24e-07       2.66       5.70
+4         Van Wyck 4.84 6.26 8.09e-09       3.31       6.37
+
+=== 3. ER visits, high vs normal PM2.5 days (within borough) ===
+      syndrome              age                                model excess_per_day    se        p boot_lower boot_upper mean_visits_normal
+1       Asthma   Ages 0-4 years adjusted (borough + temp + humidity)          0.211 0.239 0.377802    -0.1902      0.689               1.97
+2       Asthma   Ages 0-4 years            unadjusted (borough only)         -0.636 0.235 0.007200    -1.0597     -0.216               1.97
+3       Asthma Ages 18-64 years adjusted (borough + temp + humidity)         -0.228 0.885 0.796770    -1.9092      1.431              21.77
+4       Asthma Ages 18-64 years            unadjusted (borough only)         -1.602 0.797 0.045592    -2.9446     -0.229              21.77
+5       Asthma  Ages 5-17 years adjusted (borough + temp + humidity)          0.766 0.414 0.065591    -0.0488      1.503               5.46
+6       Asthma  Ages 5-17 years            unadjusted (borough only)         -1.425 0.449 0.001696    -2.1385     -0.672               5.46
+7       Asthma   Ages 65+ years adjusted (borough + temp + humidity)          0.385 0.371 0.300309    -0.3049      1.120               5.20
+8       Asthma   Ages 65+ years            unadjusted (borough only)          0.127 0.330 0.700167    -0.4675      0.734               5.20
+9       Asthma   All age groups adjusted (borough + temp + humidity)          1.134 1.231 0.357636    -1.3019      3.507              34.40
+10      Asthma   All age groups            unadjusted (borough only)         -3.536 1.225 0.004199    -5.7350     -1.461              34.40
+11 Respiratory   Ages 0-4 years adjusted (borough + temp + humidity)          4.966 1.509 0.001128     1.9642      7.887              32.44
+12 Respiratory   Ages 0-4 years            unadjusted (borough only)         -6.096 1.877 0.001311    -9.3109     -2.463              32.44
+13 Respiratory Ages 18-64 years adjusted (borough + temp + humidity)          2.148 2.196 0.328741    -2.1541      6.363             104.85
+14 Respiratory Ages 18-64 years            unadjusted (borough only)         -5.995 2.218 0.007305   -10.0954     -1.807             104.85
+15 Respiratory  Ages 5-17 years adjusted (borough + temp + humidity)          2.606 1.335 0.051939    -0.1797      5.381              21.59
+16 Respiratory  Ages 5-17 years            unadjusted (borough only)         -6.271 1.611 0.000125    -9.0052     -3.432              21.59
+17 Respiratory   Ages 65+ years adjusted (borough + temp + humidity)          1.834 1.375 0.183197    -0.6711      4.353              59.44
+18 Respiratory   Ages 65+ years            unadjusted (borough only)         -0.514 1.255 0.682522    -3.0237      1.645              59.44
+19 Respiratory   All age groups adjusted (borough + temp + humidity)         11.555 4.722 0.015039     2.2380     20.838             218.32
+20 Respiratory   All age groups            unadjusted (borough only)        -18.875 5.642 0.000938   -28.7915     -8.519             218.32
+   n_high n_normal pct_change
+1      91      186     10.741
+2      91      186    -32.335
+3      91      186     -1.048
+4      91      186     -7.358
+5      91      186     14.035
+6      91      186    -26.113
+7      91      186      7.398
+8      91      186      2.443
+9      91      186      3.297
+10     91      186    -10.279
+11     91      186     15.311
+12     91      186    -18.795
+13     91      186      2.049
+14     91      186     -5.717
+15     91      186     12.068
+16     91      186    -29.042
+17     91      186      3.086
+18     91      186     -0.864
+19     91      186      5.293
+20     91      186     -8.646
+
+=== 3b. Asthma (all ages) by borough ===
+        borough n_high n_normal mean_high mean_normal  diff      p
+1         Bronx     14       34      41.4        50.1 -8.70 0.0158
+2      Brooklyn      8       44      45.6        49.2 -3.56 0.3293
+3     Manhattan     41       19      27.8        29.8 -2.06 0.2775
+4        Queens     11       46      26.1        27.9 -1.80 0.4573
+5 Staten Island     17       43      13.7        15.9 -2.15 0.0973
+
+=== 4. Financial impact (study window) ===
+     cost_case quantity estimate     lower    upper       se
+1   low ($371)   fail_a 9.10e+01  7.60e+01 1.06e+02 7.42e+00
+2   low ($371)   fail_b 8.10e+01  6.60e+01 9.50e+01 7.37e+00
+3   low ($371)   excess 1.16e+00 -1.16e+00 3.64e+00 1.22e+00
+4   low ($371)   cost_a 3.92e+04 -3.91e+04 1.24e+05 4.18e+04
+5   low ($371)   cost_b 3.49e+04 -3.44e+04 1.11e+05 3.73e+04
+6   low ($371)  savings 3.88e+03 -4.19e+03 1.48e+04 4.89e+03
+7  base ($597)   fail_a 9.10e+01  7.60e+01 1.06e+02 7.42e+00
+8  base ($597)   fail_b 8.10e+01  6.60e+01 9.50e+01 7.37e+00
+9  base ($597)   excess 1.16e+00 -1.16e+00 3.64e+00 1.22e+00
+10 base ($597)   cost_a 6.31e+04 -6.29e+04 1.99e+05 6.73e+04
+11 base ($597)   cost_b 5.62e+04 -5.53e+04 1.78e+05 6.00e+04
+12 base ($597)  savings 6.24e+03 -6.73e+03 2.38e+04 7.87e+03
+13 high ($980)   fail_a 9.10e+01  7.60e+01 1.06e+02 7.42e+00
+14 high ($980)   fail_b 8.10e+01  6.60e+01 9.50e+01 7.37e+00
+15 high ($980)   excess 1.16e+00 -1.16e+00 3.64e+00 1.22e+00
+16 high ($980)   cost_a 1.04e+05 -1.03e+05 3.27e+05 1.10e+05
+17 high ($980)   cost_b 9.22e+04 -9.09e+04 2.93e+05 9.86e+04
+18 high ($980)  savings 1.02e+04 -1.11e+04 3.91e+04 1.29e+04
+
+Point estimates (no bootstrap): failure days A = 91 | B = 81 | excess visits per failure day = 1.13 
+Share of bootstrap runs with excess > 0: 0.843 
+Weekdays in window: 60 | annualizing factor: 4.17 
+Annualized base-case savings: $25999 (95% CI $-28061 to $99287)
+
+=== FINAL: ER effects (adjusted), visits and % with 95% bootstrap CI ===
+      syndrome              age excess_per_day boot_lower boot_upper       p pct_change pct_lower pct_upper mean_visits_normal ci_excludes_zero
+1       Asthma   All age groups          1.134    -1.3019      3.507 0.35764       3.30    -3.785     10.19              34.40            FALSE
+2       Asthma   Ages 0-4 years          0.211    -0.1902      0.689 0.37780      10.74    -9.667     35.03               1.97            FALSE
+3       Asthma  Ages 5-17 years          0.766    -0.0488      1.503 0.06559      14.04    -0.894     27.54               5.46            FALSE
+4       Asthma Ages 18-64 years         -0.228    -1.9092      1.431 0.79677      -1.05    -8.770      6.57              21.77            FALSE
+5       Asthma   Ages 65+ years          0.385    -0.3049      1.120 0.30031       7.40    -5.859     21.52               5.20            FALSE
+6  Respiratory   All age groups         11.555     2.2380     20.838 0.01504       5.29     1.025      9.54             218.32             TRUE
+7  Respiratory   Ages 0-4 years          4.966     1.9642      7.887 0.00113      15.31     6.056     24.32              32.44             TRUE
+8  Respiratory  Ages 5-17 years          2.606    -0.1797      5.381 0.05194      12.07    -0.832     24.92              21.59            FALSE
+9  Respiratory Ages 18-64 years          2.148    -2.1541      6.363 0.32874       2.05    -2.054      6.07             104.85            FALSE
+10 Respiratory   Ages 65+ years          1.834    -0.6711      4.353 0.18320       3.09    -1.129      7.32              59.44            FALSE
+
+=== FINAL: Respiratory financial impact ===
+       cost_case quantity     point     lower     upper        se
+1     low ($530)   fail_a 9.100e+01 7.697e+01 1.050e+02 7.188e+00
+2     low ($530)   fail_b 8.100e+01 6.600e+01 9.500e+01 7.282e+00
+3     low ($530)   excess 1.155e+01 2.192e+00 2.181e+01 4.891e+00
+4     low ($530)   cost_a 5.573e+05 1.088e+05 1.075e+06 2.444e+05
+5     low ($530)   cost_b 4.960e+05 9.512e+04 9.554e+05 2.205e+05
+6     low ($530)  savings 6.124e+04 1.121e+04 1.363e+05 3.140e+04
+7  base ($1,079)   fail_a 9.100e+01 7.697e+01 1.050e+02 7.188e+00
+8  base ($1,079)   fail_b 8.100e+01 6.600e+01 9.500e+01 7.282e+00
+9  base ($1,079)   excess 1.155e+01 2.192e+00 2.181e+01 4.891e+00
+10 base ($1,079)   cost_a 1.135e+06 2.215e+05 2.189e+06 4.975e+05
+11 base ($1,079)   cost_b 1.010e+06 1.937e+05 1.945e+06 4.488e+05
+12 base ($1,079)  savings 1.247e+05 2.282e+04 2.775e+05 6.394e+04
+
+=== FINAL: Poster metrics ===
+                                                           metric  estimate   ci_lower  ci_upper         unit
+1                                    Midtown mean rush-hour PM2.5 1.180e+01     10.645 1.305e+01        ug/m3
+2           Midtown minus other monitors (range of 4 Welch tests) 4.182e+00      2.596 6.454e+00        ug/m3
+3  Extra respiratory ER visits per high-PM borough-day (all ages) 1.155e+01      2.238 2.084e+01       visits
+4  Extra respiratory ER visits per high-PM borough-day (ages 0-4) 4.966e+00      1.964 7.887e+00       visits
+5       Extra asthma ER visits per high-PM borough-day (all ages) 1.134e+00     -1.302 3.507e+00       visits
+6             Scenario A respiratory ER cost, study window (base) 1.135e+06 221502.725 2.189e+06          USD
+7             Scenario B respiratory ER cost, Midtown -15% (base) 1.010e+06 193651.213 1.945e+06          USD
+8                 Savings A - B, study window (base $1,079/visit) 1.247e+05  22820.513 2.775e+05          USD
+9                    Savings A - B, study window (low $530/visit) 6.124e+04  11209.334 1.363e+05          USD
+10                               Savings A - B, annualized (base) 5.195e+05  95085.470 1.156e+06 USD per year
+                                                        note
+1                                      68% of days > 9 ug/m3
+2                                               all p < 1e-6
+3                             p = 0.015; +5.3% vs normal day
+4                            p = 0.001; +15.3% vs normal day
+5                                  p = 0.36; not significant
+6                                            91 failure days
+7                                            81 failure days
+8                     99.5% of bootstrap runs had excess > 0
+9                                                           
+10 x 4.17 (250 / 60 weekdays); assumes Aug-Oct pattern holds

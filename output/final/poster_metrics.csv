@@ -1,0 +1,11 @@
+metric,estimate,ci_lower,ci_upper,unit,note
+Midtown mean rush-hour PM2.5,11.797833333333333,10.6450828125,13.046941666666667,ug/m3,68% of days > 9 ug/m3
+Midtown minus other monitors (range of 4 Welch tests),4.181583333333333,2.595715115696508,6.453521074470243,ug/m3,all p < 1e-6
+Extra respiratory ER visits per high-PM borough-day (all ages),11.554536729954554,2.2380383194130014,20.837591351716426,visits,p = 0.015; +5.3% vs normal day
+Extra respiratory ER visits per high-PM borough-day (ages 0-4),4.966181684716224,1.9641897023424546,7.887198099382981,visits,p = 0.001; +15.3% vs normal day
+Extra asthma ER visits per high-PM borough-day (all ages),1.1340903138604774,-1.3018662781001398,3.506822281234078,visits,p = 0.36; not significant
+"Scenario A respiratory ER cost, study window (base)",1134528.4069775078,221502.72479861343,2189120.501326834,USD,91 failure days
+"Scenario B respiratory ER cost, Midtown -15% (base)",1009854.9556612981,193651.21341735273,1945081.7242579006,USD,81 failure days
+"Savings A - B, study window (base $1,079/visit)",124673.45131620964,22820.512696880473,277532.85535303457,USD,99.5% of bootstrap runs had excess > 0
+"Savings A - B, study window (low $530/visit)",61239.04466875914,11209.334318208203,136322.90392688444,USD,
+"Savings A - B, annualized (base)",519472.7138175402,95085.4695703353,1156386.8973043107,USD per year,x 4.17 (250 / 60 weekdays); assumes Aug-Oct pattern holds
