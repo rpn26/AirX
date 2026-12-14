@@ -1,12 +1,12 @@
 # prelim_analysis.R
-# AirX (SYSEN 5300): Preliminary Results & Financial Impacts
+# AirX (SYSEN 5300): PM2.5, ER Visits & Financial Impacts
 #
 # What this script does:
-#   1. Builds weekday rush-hour PM2.5 per monitor (reproduces Table 1 exactly)
+#   1. Builds weekday rush-hour PM2.5 per monitor (reproduces Table 5 exactly)
 #   2. Bootstraps 95% CIs for each monitor's mean rush-hour PM2.5
 #   3. Compares asthma / respiratory ER visits on high-PM2.5 vs normal days
 #      (difference in means within borough, with bootstrap CI and t-tests)
-#   4. Financial impact: (failure days) x (excess ER visits per failure day)
+#   4. Financial impact: (defect days) x (excess ER visits per defect day)
 #      x (cost per ER visit), Scenario A vs Scenario B, bootstrapped 1,000x
 #
 # Run from the repo root:  Rscript prelim_analysis.R
@@ -21,7 +21,7 @@ dir.create("output", showWarnings = FALSE)
 
 # ---- Settings (change these to test other choices) ---------------------------
 
-# Failure threshold: a borough-day with rush-hour PM2.5 above this (ug/m3).
+# Defect threshold: a borough-day with rush-hour PM2.5 above this (ug/m3).
 # 9 = EPA 2024 annual PM2.5 standard (used here as a daily reference line).
 threshold = 9
 
@@ -49,7 +49,7 @@ sites = tibble(
   borough = c("Manhattan", "Bronx", "Brooklyn", "Queens", "Staten Island")
 )
 
-# Federal holidays in the window (excluded, matching the team's Table 1)
+# Federal holidays in the window (excluded, matching the team's Table 5)
 holidays = as.Date(c("2026-09-07", "2026-10-12"))  # Labor Day, Columbus Day
 
 pm_hourly = bind_rows(
@@ -79,7 +79,7 @@ pm_daily = pm_hourly %>%
   summarize(n_hours = n(), pm = mean(Value), .groups = "drop") %>%
   filter(n_hours >= 6)                   # at least 6 of 8 rush-hour readings
 
-# ---- 2. Control-chart table (check against Table 1) + bootstrap CI on mean ---
+# ---- 2. Control-chart table (check against Table 5) + bootstrap CI on mean ---
 
 d2 = 1.128  # I-MR constant for moving ranges of 2
 
@@ -228,8 +228,8 @@ scenario_b = function(d) {
   d %>% mutate(pm = if_else(borough == "Manhattan", pm * (1 - midtown_cut), pm))
 }
 
-# One run: count failure days per scenario, estimate excess visits per
-# failure day from the observed data, convert to dollars.
+# One run: count defect days per scenario, estimate excess visits per
+# defect day from the observed data, convert to dollars.
 financial_once = function(d, cost) {
   excess = excess_fn(d %>% mutate(high = pm > threshold))
   fail_a = sum(d$pm > threshold)
@@ -319,13 +319,13 @@ p2 = ggplot(fig_fin, aes(x = quantity, y = estimate)) +
 ggsave("output/fig_financial.png", p2, width = 7, height = 4, dpi = 200)
 
 options(width = 140, pillar.sigfig = 4)
-cat("\n=== 1. PM2.5 by monitor (compare to Table 1) ===\n"); print(as.data.frame(table_pm), digits = 3)
+cat("\n=== 1. PM2.5 by monitor (compare to Table 5) ===\n"); print(as.data.frame(table_pm), digits = 3)
 cat("\n=== 2. Midtown vs each other monitor (Welch t-test) ===\n"); print(as.data.frame(tests_midtown), digits = 3)
 cat("\n=== 3. ER visits, high vs normal PM2.5 days (within borough) ===\n"); print(as.data.frame(table_er), digits = 3)
 cat("\n=== 3b. Asthma (all ages) by borough ===\n"); print(as.data.frame(tests_borough), digits = 3)
 cat("\n=== 4. Financial impact (study window) ===\n"); print(as.data.frame(table_fin), digits = 3)
-cat("\nPoint estimates (no bootstrap): failure days A =", point_fin$fail_a,
-    "| B =", point_fin$fail_b, "| excess visits per failure day =", round(point_fin$excess, 2), "\n")
+cat("\nPoint estimates (no bootstrap): defect days A =", point_fin$fail_a,
+    "| B =", point_fin$fail_b, "| excess visits per defect day =", round(point_fin$excess, 2), "\n")
 cat("Share of bootstrap runs with excess > 0:", round(prob_positive, 3), "\n")
 cat("Weekdays in window:", window_weekdays, "| annualizing factor:", round(annual_factor, 2), "\n")
 base_sav = table_fin %>% filter(cost_case == "base ($597)", quantity == "savings")

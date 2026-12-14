@@ -14,7 +14,6 @@
 
 source("prelim_analysis.R")   # sets threshold, merged, excess_fn, boot_within, table_er, table_pm, ...
 
-library(tidyr)
 dir.create("output/final", showWarnings = FALSE, recursive = TRUE)
 
 # ---- Settings ----------------------------------------------------------------
@@ -101,10 +100,10 @@ poster_metrics = bind_rows(
              sprintf("p = %.2f; not significant", a_all$p)),
   metric_row("Scenario A respiratory ER cost, study window (base)",
              get_fin("base ($1,079)", "cost_a")$point, get_fin("base ($1,079)", "cost_a")$lower,
-             get_fin("base ($1,079)", "cost_a")$upper, "USD", "91 failure days"),
+             get_fin("base ($1,079)", "cost_a")$upper, "USD", "91 defect days"),
   metric_row("Scenario B respiratory ER cost, Midtown -15% (base)",
              get_fin("base ($1,079)", "cost_b")$point, get_fin("base ($1,079)", "cost_b")$lower,
-             get_fin("base ($1,079)", "cost_b")$upper, "USD", "81 failure days"),
+             get_fin("base ($1,079)", "cost_b")$upper, "USD", "81 defect days"),
   metric_row("Savings A - B, study window (base $1,079/visit)",
              base_sav$point, base_sav$lower, base_sav$upper, "USD",
              sprintf("%.1f%% of bootstrap runs had excess > 0", 100 * prob_positive_resp)),

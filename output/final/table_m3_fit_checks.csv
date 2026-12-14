@@ -1,0 +1,11 @@
+check,value
+Borough-days,277
+Defect days,91
+R-squared,0.9078064165896399
+Adjusted R-squared,0.9054073270585152
+F statistic,378.3962227387533
+Residual standard error,29.75239450946978
+Shapiro-Wilk p,0.05612355613904117
+Breusch-Pagan p,9.159785686916752e-5
+Durbin-Watson,1.2813719478870642
+Temperature-date correlation,-0.8347209203387645

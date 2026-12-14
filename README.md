@@ -45,19 +45,20 @@ Window: 60 weekdays, Aug 3–Oct 27, 2026.
 
 ## Run it
 
-Needs R 4.x with `dplyr`, `readr`, `ggplot2`, `tidyr` and `scales`:
+Needs R 4.x with `dplyr`, `readr`, `ggplot2` and `scales`:
 
 ```r
-install.packages(c("dplyr", "readr", "ggplot2", "tidyr", "scales"))
+install.packages(c("dplyr", "readr", "ggplot2", "scales"))
 ```
 
 From the repo root:
 
 ```bash
 Rscript final_analysis.R
+Rscript model_comparison.R
 ```
 
-`final_analysis.R` runs `prelim_analysis.R` first, so this one command rebuilds everything.
+Each script runs `prelim_analysis.R` first, so these two commands rebuild everything.
 
 ## Files
 
@@ -65,8 +66,9 @@ Rscript final_analysis.R
 |---|---|
 | `prelim_analysis.R` | Preliminary results: rush-hour PM2.5 per monitor with bootstrap CIs, Midtown vs other monitors, ER visits on high vs normal days, first financial scenarios. Writes `output/`. |
 | `final_analysis.R` | Final report and poster numbers: every ER effect with its CI, the respiratory cost model, and the poster figures. Writes `output/final/`. |
+| `model_comparison.R` | Six regression models compared (M1–M6), fit checks for the selected model (M3), and every outcome and age group with a time trend (M5). Writes `output/final/`. |
 | `output/` | Preliminary tables and figures. `table1_with_ci.csv` is a hand-formatted copy of `table_pm_ci.csv`. |
-| `output/final/` | Final tables (`table_effects_ci.csv`, `table_financial_respiratory.csv`), `poster_metrics.csv` (every poster number with its 95% CI), poster figures, `run_log.txt`. |
+| `output/final/` | Final tables (`table_effects_ci.csv`, `table_financial_respiratory.csv`, `table_model_comparison.csv`, `table_m3_fit_checks.csv`, `table_time_trend.csv`), `poster_metrics.csv` (every poster number with its 95% CI), poster figures, `run_log.txt`. |
 | `docs/Preliminary Results.docx` | The preliminary results report (Nov 2026). |
 
 ## Branches

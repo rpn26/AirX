@@ -10,7 +10,7 @@ The following objects are masked from 'package:base':
     intersect, setdiff, setequal, union
 
 
-=== 1. PM2.5 by monitor (compare to Table 1) ===
+=== 1. PM2.5 by monitor (compare to Table 5) ===
         borough          monitor days mean_pm mrbar sigma    lcl  ucl max_pm days_gt_ucl days_gt_thr pct_gt_thr ci_lower ci_upper boot_se
 1     Manhattan      Midtown-DOT   60   11.80  4.01  3.56 1.1278 22.5   34.6           1          41       68.3    10.65    13.05   0.614
 2 Staten Island         SI Expwy   60    7.62  2.86  2.53 0.0132 15.2   17.6           4          17       28.3     6.74     8.50   0.444
@@ -98,7 +98,7 @@ The following objects are masked from 'package:base':
 17 high ($980)   cost_b 9.22e+04 -9.09e+04 2.93e+05 9.86e+04
 18 high ($980)  savings 1.02e+04 -1.11e+04 3.91e+04 1.29e+04
 
-Point estimates (no bootstrap): failure days A = 91 | B = 81 | excess visits per failure day = 1.13 
+Point estimates (no bootstrap): defect days A = 91 | B = 81 | excess visits per defect day = 1.13 
 Share of bootstrap runs with excess > 0: 0.843 
 Weekdays in window: 60 | annualizing factor: 4.17 
 Annualized base-case savings: $25999 (95% CI $-28061 to $99287)
@@ -149,8 +149,8 @@ Annualized base-case savings: $25999 (95% CI $-28061 to $99287)
 3                             p = 0.015; +5.3% vs normal day
 4                            p = 0.001; +15.3% vs normal day
 5                                  p = 0.36; not significant
-6                                            91 failure days
-7                                            81 failure days
+6                                             91 defect days
+7                                             81 defect days
 8                     99.5% of bootstrap runs had excess > 0
 9                                                           
 10 x 4.17 (250 / 60 weekdays); assumes Aug-Oct pattern holds
